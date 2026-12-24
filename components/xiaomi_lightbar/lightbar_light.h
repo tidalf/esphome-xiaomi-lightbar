@@ -25,7 +25,9 @@ class XiaomiLightbarLight : public Component, public light::LightOutput {
 
   // Exposed for the `pair` button action.
   void send_pair();
-
+  // Addition to swap the light state
+  void force_toggle_state();
+  
   // Called by the hub when the bar's *physical* remote (same serial) fires a
   // command, so we can keep HA's view in sync with the bar's actual state.
   void mirror_remote_command(uint8_t cmd, uint8_t opts);
