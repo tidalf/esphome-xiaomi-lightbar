@@ -140,5 +140,15 @@ void XiaomiLightbarLight::write_state(light::LightState *state) {
     this->apply_color_temp_(target_temp);
 }
 
+void XiaomiLightbarLight::force_toggle_state() {
+  this->current_on_ = !this->current_on_;
+
+  if (this->state_ != nullptr) {
+    this->state_->current_values.set_state(this->current_on_);
+    this->state_->remote_values = this->state_->current_values;
+    this->state_->publish_state();
+  }
+}
+
 }  // namespace xiaomi_lightbar
 }  // namespace esphome
