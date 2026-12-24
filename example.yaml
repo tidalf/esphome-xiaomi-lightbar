@@ -43,7 +43,7 @@ xiaomi_lightbar:
 light:
   - platform: xiaomi_lightbar
     id: living_room_bar
-    output_id: living_room_bar_output  # used by the pair button below
+    output_id: living_room_bar_output  # used by the pair button below & fix status
     name: "Living room bar"
     hub_id: bar_hub
     # The serial you want to use for this bar. If you pair the bar with the
@@ -68,3 +68,14 @@ button:
     name: "Pair light bar"
     on_press:
       - lambda: 'id(living_room_bar_output).send_pair();'
+
+# Create a button to fix the light state, it toggles the light status
+# without actually sending the order
+
+button:
+  - platform: template
+    name: "Toggle light bar status"
+    entity_category: config
+    icon: mdi:sync
+    on_press:
+      - lambda: 'id(living_room_bar_output).force_toggle_state();'
